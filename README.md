@@ -154,20 +154,28 @@ sequenceDiagram
 
 ### 3. Flat hand-drawn 3D skeletal rig (`CatScene3D`)
 
-[CatScene3D.swift](macos/Typurr/Engine/CatScene3D.swift) constructs the entire 3D character procedurally in code with zero external model files:
+[CatScene3D.swift](macos/Typurr/Engine/CatScene3D.swift) constructs the entire 3D character procedurally in code with zero external model files, layering five pieces together:
+
+| Step 1 · 5-Bone Unified Body | Step 2 · Telephoto 2.5D Camera |
+|---|---|
+| ![5-bone unified body skeleton](art/explain/01-skeleton.gif) | ![Telephoto 2.5D camera dolly-zoom](art/explain/02-camera.gif) |
+| **Step 3 · Procedural UV Fur & Surface-Conformed Face** | **Step 4 · Fixed-Length Forelegs & Chest Smash** |
+| ![UV fur and surface-conformed face](art/explain/03-face-and-fur.gif) | ![Fixed-length forelegs and chest-retreat typing](art/explain/04-arms-and-lean.gif) |
 
 | Component | Construction & design invariants |
 |---|---|
-| **Telephoto 2.5D camera** | Perspective camera at `(0, 5.22, 16.33)` looking at `(0, 1.06, 0.12)` with `13.3°` vertical FOV. Flattens depth foreshortening so 3D rotation reads as clean 2D editorial illustration. |
 | **5-bone unified body** | `pelvis → spine → chest → neck → head` linear-blend skinned mesh lofted from radial cross-sections (`48 × 56` grid) with full kitten cheeks, smooth neck transition, and soft belly tapering inward above the paws. Pelvis stays planted on the desk so hind paws never drift sideways during a lean. |
+| **Telephoto 2.5D camera** | Perspective camera at `(0, 5.22, 16.33)` looking at `(0, 1.06, 0.12)` with `13.3°` vertical FOV. Flattens depth foreshortening so 3D rotation reads as clean 2D editorial illustration. |
+| **Procedural UV fur textures** | [CatTextureGenerator.swift](macos/Typurr/Engine/CatTextureGenerator.swift) paints `512 × 512` UV fur sheets on demand via CoreGraphics for all 15 built-in coats plus custom user coats: base fur, bib/muzzle/belly, tabby M + cheek/flank/arm stripes, deterministic organic calico/tortie patches, and radial Siamese/Flame colorpoint masks. |
 | **Surface-conformed face** | Eyes, nose, startled mouth, cheek blush, and whiskers are projected directly onto the head surface (`headSurfacePoint`) with tiny outward offset — zero protruding spheres or floating decals. Eye shaders render flat almond irises, dynamic slit/round pupils, eyelids, and luminous iris-colored happy/sleep crescents that remain legible on black coats. |
 | **Fixed-length forelegs & locked paws** | Each front leg is rebuilt per frame as a smooth tapered mesh from its skinned shoulder anchor to the wrist endpoint, clamped strictly to a fixed anatomical length (`MAX_LEG_LEN = 1.08`). Resting legs taper flush into the torso silhouette (eliminating parallel-tube seams or Tuxedo chest steps), and wrist endpoints terminate deep inside solid opaque-rimmed paw spheres so paws never disconnect. |
-| **Procedural UV fur textures** | [CatTextureGenerator.swift](macos/Typurr/Engine/CatTextureGenerator.swift) paints `512 × 512` UV fur sheets on demand via CoreGraphics for all 15 built-in coats plus custom user coats: base fur, bib/muzzle/belly, tabby M + cheek/flank/arm stripes, deterministic organic calico/tortie patches, and radial Siamese/Flame colorpoint masks. |
 | **Desk props** | 65% mechanical keyboard (`0.84×` compact scale with individual raised keycaps that depress and glow when pressed, rocking on `kbShakeY`/`kbTiltZ`), mouse with animated scroll wheel notches and lit L/R buttons, and an optional stitched desk mat (hidden by default). |
 
 ### 4. Metal hand-drawn post-process pass & Retina 2D overlay
 
 A raw 3D render — even unlit — looks slightly too geometrically smooth. Typurr finishes every frame with a lightweight full-screen Metal fragment shader ([HandDrawnPostProcess.metal](macos/Typurr/Engine/HandDrawnPostProcess.metal)) attached as an `SCNTechnique` on the 4× MSAA `SCNView` (and on offscreen `SCNRenderer` snapshots):
+
+![Metal hand-drawn post-process and Retina 2D overlays](art/explain/05-postprocess.gif)
 
 1. **Static fBm edge wobble**: Samples two-octave value noise in screen-pixel space (static, not time-varying, so there is zero boiling or flicker) and perturbs UV coordinates up to `1.15 px` weighted by a 4-tap color/alpha edge detector (`edgeMask`). Straight polygon edges read like hand-inked contours.
 2. **Silhouette ink kiss**: Detects outer alpha boundaries (`aEdge`) and subtly darkens only the outermost pixel fringe (`0.04`), giving the character a crisp sticker-like separation against any light or dark wallpaper.

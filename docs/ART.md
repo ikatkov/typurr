@@ -14,6 +14,7 @@ The character rig and shader are implemented identically in [`demo/src/renderer3
 | App icon master | `art/icon/AppIcon-1024.png` | Marketing, DMG icon |
 | Menu-bar icons (template) | `art/menubar/MenuBarIcon.imageset`, `MenuBarIconPrivacy.imageset` | Synced into `Assets.xcassets` (`isTemplate = true`) |
 | Animated tour | `art/demo.gif`, `art/demo.mp4` | README & motion reference |
+| Step-by-step rig explainers | `art/explain/01-*.gif` … `05-*.gif` | README technical walkthrough |
 | Data | `art/data/*.json` | Bundled into the macOS app (`keyboard`, `coats`, `themes`, `timing`, `geometry`) |
 
 ![poses](../art/poses/_sheet.png)
@@ -81,7 +82,8 @@ Drawn crisp on the un-mirrored 2D overlay layer (`CatOverlayView` / `#overlay`):
 ```bash
 cd tools && npm install && cd ..
 node tools/export-art.mjs      # art/poses, coats, themes, icon, menubar, data
-node tools/record-demo.mjs     # art/demo.gif + art/demo.mp4 (requires ffmpeg)
+node tools/record-demo.mjs        # art/demo.gif + art/demo.mp4 (requires ffmpeg)
+node tools/record-explainers.mjs  # art/explain/01..05 step-by-step GIFs (requires ffmpeg)
 ./macos/scripts/sync-art.sh    # sync data and asset catalogs into macos/Typurr/Resources
 node --test tools/test-demo.mjs
 ```
