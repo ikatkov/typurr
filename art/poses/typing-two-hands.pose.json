@@ -1,0 +1,90 @@
+{
+ "coat": "tuxedo",
+ "theme": "oat",
+ "options": {
+  "showMat": false
+ },
+ "scale": 2,
+ "pose": {
+  "breath": 0.9898,
+  "breathAmp": 0.01,
+  "bodyX": -1.464,
+  "bodyY": 3.856,
+  "bodyTilt": -0.0082,
+  "bodyStretch": -0.0271,
+  "bodyJolt": -0.0191,
+  "kbShakeY": -0.0696,
+  "kbTiltZ": 0.017,
+  "headX": -0.3841,
+  "headY": 3.7998,
+  "headTilt": -0.0174,
+  "headYaw": -0.032,
+  "headPitch": 0.7306,
+  "eyeOpen": 1,
+  "eyeMode": "open",
+  "eyeSquint": 0,
+  "pupilX": -0.059,
+  "pupilY": 0.9997,
+  "pupilRound": 0.8012,
+  "earL": 0.0261,
+  "earR": 0.0261,
+  "blush": 0,
+  "mouth": "w",
+  "paws": {
+   "L": {
+    "x": 149.2078,
+    "y": 355.5389,
+    "lift": 0.1029,
+    "press": 0.9963,
+    "ready": 0.0009
+   },
+   "R": {
+    "x": 251.0393,
+    "y": 355.5389,
+    "lift": 0.0626,
+    "press": 0.9975,
+    "ready": 0.0009
+   }
+  },
+  "tail": {
+   "down": 0,
+   "phase": 1.4128,
+   "energy": 1.1143
+  },
+  "mouse": {
+   "dx": 0,
+   "dy": 0,
+   "left": 0,
+   "right": 0,
+   "middle": 0,
+   "wheel": 0
+  },
+  "keys": {
+   "w": 1,
+   "o": 1
+  },
+  "labels": [
+   {
+    "text": "W",
+    "x": 149.45,
+    "y": 326.4,
+    "s": 1,
+    "a": 1
+   },
+   {
+    "text": "O",
+    "x": 251.02,
+    "y": 326.4,
+    "s": 1,
+    "a": 1
+   }
+  ],
+  "zs": [],
+  "hearts": [],
+  "thought": 0,
+  "thoughtBob": 2.1686,
+  "noseBubble": 0,
+  "mirrored": false,
+  "state": "awake"
+ }
+}

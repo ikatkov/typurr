@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typurr — Interactive Desktop Cat Demo</title>
+<meta name="description" content="Try Typurr right in your browser: a tiny cat that types along with you, follows your mouse, purrs when patted, and curls up to sleep.">
+<link rel="icon" type="image/png" href="./favicon.png">
+<style>
+  :root { --ink: #2b211d; --bg: #f6efe2; --card: #fffaf1; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); }
+  body.dark { --bg: #23262f; color: #eee; }
+  body.wallpaper { background: linear-gradient(135deg, #4b6cb7, #182848); color: #fff; }
+  main { display: grid; grid-template-columns: 1fr 340px; min-height: 100vh; }
+  #stageWrap { display: flex; align-items: center; justify-content: center; position: relative; min-height: 460px; padding: 48px 16px 24px; }
+  #stageBox { position: relative; display: inline-block; }
+  canvas { display: block; touch-action: none; }
+  #overlay { position: absolute; inset: 0; pointer-events: none; }
+  #hint { position: absolute; top: 16px; left: 16px; right: 16px; text-align: center; opacity: .72; font-size: 13px; }
+  aside { background: var(--card); color: var(--ink); border-left: 2px solid var(--ink); padding: 18px 20px; overflow-y: auto; max-height: 100vh; }
+  h1 { font-size: 21px; margin: 0 0 4px; display: flex; align-items: baseline; gap: 8px; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; margin: 18px 0 8px; opacity: .68; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 2px solid var(--ink); background: #fff; border-radius: 999px; padding: 3px 10px 3px 4px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; font: inherit; font-size: 12px; color: var(--ink); }
+  .chip.on { background: var(--ink); color: #fff; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--ink); }
+  label.row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+  button.act { border: 2px solid var(--ink); background: #fff; border-radius: 8px; padding: 4px 10px; cursor: pointer; font: inherit; margin: 2px 4px 2px 0; color: var(--ink); }
+  button.act:hover { background: #f6efe2; }
+  select, input[type=range] { font: inherit; }
+  #state { font-weight: 800; }
+  .small { font-size: 12px; opacity: .75; }
+  .cta-row { display: flex; gap: 8px; margin: 12px 0 4px; }
+  .cta-btn { flex: 1; text-align: center; text-decoration: none; border: 2px solid var(--ink); border-radius: 10px; padding: 7px 10px; font-size: 12.5px; font-weight: 700; color: var(--ink); background: #fff; transition: background .12s; }
+  .cta-btn:hover { background: #f6efe2; }
+  .cta-btn.primary { background: var(--ink); color: #fff; }
+  .cta-btn.primary:hover { background: #41332d; }
+  @media (max-width: 820px) {
+    main { grid-template-columns: 1fr; }
+    aside { border-left: 0; border-top: 2px solid var(--ink); max-height: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div id="stageWrap">
+    <div id="hint">Type anything · move / click / scroll the mouse · press &amp; hold the cat's head to pat it</div>
+    <div id="stageBox">
+      <canvas id="stage"></canvas>
+      <canvas id="overlay"></canvas>
+    </div>
+  </div>
+  <aside>
+    <h1>Typurr <span class="small">live demo</span></h1>
+    <div class="small">Interactive browser preview of the macOS desktop cat. State: <span id="state">awake</span></div>
+    <div class="cta-row">
+      <a class="cta-btn primary" href="https://github.com/ikatkov/typurr/releases/latest" target="_blank" rel="noopener">Install here →</a>
+      <a class="cta-btn" href="https://github.com/ikatkov/typurr" target="_blank" rel="noopener">GitHub repo</a>
+    </div>
+
+    <h2>Coat</h2>
+    <div class="chips" id="coats"></div>
+
+    <h2>Desk theme</h2>
+    <div class="chips" id="themes"></div>
+
+    <h2>Size</h2>
+    <div class="chips" id="sizes"></div>
+
+    <h2>Options</h2>
+    <label class="row"><input type="checkbox" id="optLeft"> Left-handed (mouse on the left)</label>
+    <label class="row"><input type="checkbox" id="optPrivacy"> Privacy mode (hands only, no key names)</label>
+    <label class="row"><input type="checkbox" id="optMat"> Desk mat</label>
+    <label class="row"><input type="checkbox" id="optGreen"> Green screen</label>
+    <label class="row">Opacity <input type="range" id="optOpacity" min="30" max="100" value="100"></label>
+    <label class="row">Page background
+      <select id="optBg"><option value="">Light</option><option value="dark">Dark</option><option value="wallpaper">Wallpaper</option></select>
+    </label>
+
+    <h2>Idle timers</h2>
+    <label class="row">Daydream after <select id="optDay"><option value="45">45 s</option><option value="8">8 s (demo)</option><option value="120">2 min</option></select></label>
+    <label class="row">Sleep after <select id="optSleep"><option value="180">3 min</option><option value="20">20 s (demo)</option><option value="600">10 min</option><option value="0">Never</option></select></label>
+    <div>
+      <button class="act" id="btnDay">Daydream now</button>
+      <button class="act" id="btnSleep">Sleep now</button>
+      <button class="act" id="btnWake">Wake</button>
+    </div>
+  </aside>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

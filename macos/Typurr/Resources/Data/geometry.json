@@ -1,0 +1,105 @@
+{
+  "SCENE": {
+    "w": 480,
+    "h": 420
+  },
+  "CX": 222,
+  "MAT": {
+    "x": 34,
+    "y": 326,
+    "w": 412,
+    "h": 80,
+    "r": 20,
+    "stitchInset": 6
+  },
+  "KB": {
+    "topY": 334,
+    "bottomY": 394,
+    "topHalfW": 118,
+    "bottomHalfW": 130,
+    "pad": 6,
+    "depth": 7,
+    "caseR": 10,
+    "keyGap": 1.5,
+    "keyR": 2.4,
+    "capLip": 2.2,
+    "pressDepth": 1.8
+  },
+  "MOUSE": {
+    "x": 378,
+    "y": 364,
+    "rx": 18,
+    "ry": 23,
+    "maxTravel": 8
+  },
+  "CAT": {
+    "body": {
+      "top": 162,
+      "bottom": 328,
+      "neckHalfW": 44,
+      "baseHalfW": 78
+    },
+    "head": {
+      "cx": 222,
+      "cy": 134,
+      "pivotY": 176
+    },
+    "eyeL": {
+      "x": 200,
+      "y": 128
+    },
+    "eyeR": {
+      "x": 244,
+      "y": 128
+    },
+    "eyeR_": 14.5,
+    "pupil": {
+      "slitRx": 3.4,
+      "roundRx": 6.8,
+      "ry": 9.8,
+      "travel": 4.8
+    },
+    "nose": {
+      "x": 222,
+      "y": 146
+    },
+    "shoulderL": {
+      "x": 190,
+      "y": 238
+    },
+    "shoulderR": {
+      "x": 254,
+      "y": 238
+    },
+    "armW": 22,
+    "inkW": 1.6,
+    "paw": {
+      "rx": 15,
+      "ry": 10
+    },
+    "tailBase": {
+      "x": 158,
+      "y": 300
+    }
+  },
+  "PAW_REST": {
+    "L": {
+      "x": 197,
+      "y": 328
+    },
+    "R": {
+      "x": 247,
+      "y": 328
+    }
+  },
+  "PAW_TUCK": {
+    "L": {
+      "x": 201,
+      "y": 322
+    },
+    "R": {
+      "x": 243,
+      "y": 322
+    }
+  }
+}

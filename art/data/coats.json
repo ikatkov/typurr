@@ -1,0 +1,169 @@
+{
+  "ink": "#2b211d",
+  "coats": [
+    {
+      "id": "tuxedo",
+      "name": "Tuxedo",
+      "base": "#26221f",
+      "belly": "#f8f4ec",
+      "eyes": "#a6d36d",
+      "nose": "#e58d9b",
+      "innerEar": "#7d5560",
+      "whisker": "#f3eee6"
+    },
+    {
+      "id": "ginger",
+      "name": "Ginger tabby",
+      "base": "#f2a453",
+      "stripes": "#d7772c",
+      "belly": "#fff1de",
+      "eyes": "#e8b62e",
+      "nose": "#ef8786",
+      "innerEar": "#f8baa6",
+      "whisker": "#fff8ee"
+    },
+    {
+      "id": "brown",
+      "name": "Brown tabby",
+      "base": "#a08868",
+      "stripes": "#4d3f31",
+      "belly": "#f0e6d4",
+      "eyes": "#a2c46a",
+      "nose": "#c4786b",
+      "innerEar": "#d9a597",
+      "whisker": "#fbf6ec"
+    },
+    {
+      "id": "calico",
+      "name": "Calico",
+      "base": "#fcf8f0",
+      "patches": [
+        "#ec943d",
+        "#2f2825"
+      ],
+      "eyes": "#e3b53f",
+      "nose": "#f39ca7",
+      "innerEar": "#f7c3c6",
+      "whisker": "#3a322e"
+    },
+    {
+      "id": "tortie",
+      "name": "Tortoiseshell",
+      "base": "#2e2521",
+      "patches": [
+        "#c9692c",
+        "#8b4a27"
+      ],
+      "eyes": "#eaa63b",
+      "nose": "#5c3c36",
+      "innerEar": "#6f4a44",
+      "whisker": "#e9e1d6"
+    },
+    {
+      "id": "siamese",
+      "name": "Siamese",
+      "base": "#f4e8d2",
+      "points": "#4c3a30",
+      "eyes": "#6bb6ea",
+      "nose": "#4c3a30",
+      "innerEar": "#6e5446",
+      "whisker": "#fbf7f0"
+    },
+    {
+      "id": "flame",
+      "name": "Flame point",
+      "base": "#fcf3e6",
+      "points": "#e98f45",
+      "eyes": "#7cc3f0",
+      "nose": "#f0a0a0",
+      "innerEar": "#f3b393",
+      "whisker": "#fffaf2"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "base": "#1f1c1b",
+      "ink": "#0c0a09",
+      "eyes": "#f4c534",
+      "nose": "#3c3433",
+      "innerEar": "#45363a",
+      "whisker": "#d7d1c9"
+    },
+    {
+      "id": "snow",
+      "name": "Snow (odd eyes)",
+      "base": "#fcfaf5",
+      "eyes": [
+        "#78bff0",
+        "#e9c23d"
+      ],
+      "nose": "#f6a9b5",
+      "innerEar": "#f8c5cc",
+      "whisker": "#c9c0b6"
+    },
+    {
+      "id": "blue",
+      "name": "Blue",
+      "base": "#8794a5",
+      "eyes": "#93c86b",
+      "nose": "#6b7584",
+      "innerEar": "#b39aa4",
+      "whisker": "#eef1f5"
+    },
+    {
+      "id": "graywhite",
+      "name": "Gray & white",
+      "base": "#7d848e",
+      "belly": "#f8f6f0",
+      "blaze": true,
+      "eyes": "#cfd56a",
+      "nose": "#f2a1ab",
+      "innerEar": "#e7b6bd",
+      "whisker": "#fbfaf6"
+    },
+    {
+      "id": "gingerwhite",
+      "name": "Ginger & white",
+      "base": "#ef9b45",
+      "stripes": "#dd8137",
+      "belly": "#fdf7ec",
+      "blaze": true,
+      "eyes": "#a9c95b",
+      "nose": "#f39189",
+      "innerEar": "#f8bda6",
+      "whisker": "#fffaf2"
+    },
+    {
+      "id": "cream",
+      "name": "Cream",
+      "base": "#f3dbb0",
+      "stripes": "#e4bf88",
+      "belly": "#fdf5e6",
+      "eyes": "#e6a238",
+      "nose": "#f2a199",
+      "innerEar": "#f6c2b4",
+      "whisker": "#fffaf2"
+    },
+    {
+      "id": "silver",
+      "name": "Silver tabby",
+      "base": "#d5d9dd",
+      "stripes": "#6b737b",
+      "belly": "#f5f6f7",
+      "eyes": "#83c672",
+      "nose": "#da8c8d",
+      "innerEar": "#e9b8bd",
+      "whisker": "#ffffff"
+    },
+    {
+      "id": "cocoa",
+      "name": "Cocoa",
+      "base": "#6d4b3b",
+      "belly": "#efe1cf",
+      "eyes": "#e7b53c",
+      "nose": "#c98e83",
+      "innerEar": "#a5766b",
+      "whisker": "#f4ece2"
+    }
+  ]
+}

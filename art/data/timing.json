@@ -1,0 +1,16 @@
+{
+  "daydreamAfter": 45,
+  "sleepAfter": 180,
+  "mouseLinger": 2.5,
+  "keyLinger": 0.16,
+  "labelHold": 0.35,
+  "labelFade": 0.25,
+  "blinkMin": 2.5,
+  "blinkMax": 6.5,
+  "earTwitchMin": 7,
+  "earTwitchMax": 18,
+  "petDelay": 0.12,
+  "wakeStartle": 0.35,
+  "wakeShake": 0.6,
+  "nearPointer": 230
+}

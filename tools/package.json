@@ -1,0 +1,17 @@
+{
+  "name": "typurr-tools",
+  "private": true,
+  "type": "module",
+  "description": "Art export + screenshot tooling for Typurr",
+  "scripts": {
+    "serve": "node serve.mjs",
+    "export": "node export-art.mjs",
+    "test": "node --test test-demo.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.50.0"
+  },
+  "devDependencies": {
+    "three": "^0.187.0"
+  }
+}

@@ -1,0 +1,67 @@
+name: Typurr
+options:
+  bundleIdPrefix: app.typurr
+  deploymentTarget:
+    macOS: "13.0"
+  xcodeVersion: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_HARDENED_RUNTIME: YES
+    ARCHS: "$(ARCHS_STANDARD)"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    COMBINE_HIDPI_IMAGES: YES
+    GENERATE_INFOPLIST_FILE: NO
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+targets:
+  Typurr:
+    type: application
+    platform: macOS
+    sources:
+      - path: Typurr
+        excludes:
+          - "Resources/**"
+      - path: Typurr/Resources/Assets.xcassets
+      - path: Typurr/Resources/Data
+        type: folder
+        buildPhase: resources
+    info:
+      path: Typurr/Resources/Info.plist
+      properties:
+        LSUIElement: true
+        CFBundleDisplayName: Typurr
+        CFBundleName: Typurr
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSApplicationCategoryType: public.app-category.entertainment
+        NSHumanReadableCopyright: "© 2026 Typurr"
+        NSPrincipalClass: NSApplication
+        NSHighResolutionCapable: true
+    entitlements:
+      path: Typurr/Resources/Typurr.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.typurr.mac
+        PRODUCT_NAME: Typurr
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+    scheme:
+      testTargets:
+        - TypurrTests
+  TypurrTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: TypurrTests
+    dependencies:
+      - target: Typurr
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.typurr.mac.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Typurr.app/Contents/MacOS/Typurr"
+        BUNDLE_LOADER: "$(TEST_HOST)"
